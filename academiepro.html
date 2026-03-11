@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcadémiePro — Maîtrisez le Commerce & Marketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --rust: #c04a2a;
+    --sage: #4a6741;
+    --white: #fefefe;
+    --gray: #8a8578;
+    --border: #e0d8cc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(245,240,232,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { text-decoration: none; color: var(--ink); font-size: .9rem; font-weight: 500; transition: color .2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--ink); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 2px;
+    font-size: .85rem; font-weight: 600; text-decoration: none;
+    transition: background .2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 68px;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 8% 6% 6% 8%;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--ink);
+    font-size: .75rem; font-weight: 600; letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .4rem 1rem; border-radius: 2px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.8rem);
+    line-height: 1.05;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    font-size: 1.05rem; color: #555; line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--white);
+    padding: .85rem 2rem; border-radius: 2px;
+    font-size: .95rem; font-weight: 600; text-decoration: none;
+    transition: all .2s; letter-spacing: .02em;
+  }
+  .btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: .85rem 2rem; border-radius: 2px;
+    font-size: .95rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid var(--ink); transition: all .2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--ink);
+  }
+  .stat-label { font-size: .8rem; color: var(--gray); margin-top: .1rem; }
+
+  .hero-right {
+    background: var(--ink);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-visual {
+    width: 90%; max-width: 480px;
+    background: #1a1a1a;
+    border-radius: 4px; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,.5);
+  }
+  .video-thumbnail {
+    width: 100%; aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1e1e1e 0%, #2a2a2a 100%);
+    position: relative; cursor: pointer;
+    overflow: hidden;
+  }
+  .video-thumbnail::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(0,0,0,.7));
+  }
+  .play-btn {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 70px; height: 70px; background: var(--gold);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    z-index: 2; transition: transform .2s;
+  }
+  .play-btn:hover { transform: translate(-50%,-50%) scale(1.1); }
+  .play-btn svg { width: 28px; height: 28px; fill: var(--ink); margin-left: 4px; }
+  .video-caption {
+    padding: 1.2rem 1.5rem; color: #ccc; font-size: .85rem;
+    border-top: 1px solid #2a2a2a;
+  }
+  .video-caption strong { color: var(--white); display: block; margin-bottom: .2rem; }
+
+  .hero-grid-deco {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section { padding: 7rem 8%; }
+  .section-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: .8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 900;
+    line-height: 1.1; color: var(--ink); margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.6; max-width: 520px; }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--white); }
+  .cats-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+  .cats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .cat-card {
+    background: var(--white);
+    padding: 2rem;
+    transition: background .2s, transform .2s;
+    cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .cat-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .3s;
+  }
+  .cat-card:hover { background: var(--cream); }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon {
+    font-size: 2.2rem; margin-bottom: 1rem;
+    display: block;
+  }
+  .cat-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+  .cat-count { font-size: .8rem; color: var(--gray); }
+
+  /* ── COURSES ── */
+  .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 3px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,.1); }
+  .course-thumb {
+    width: 100%; aspect-ratio: 16/9;
+    position: relative; overflow: hidden; background: #111;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .course-thumb img { width: 100%; height: 100%; object-fit: cover; opacity: .85; transition: opacity .3s, transform .3s; }
+  .course-card:hover .course-thumb img { opacity: 1; transform: scale(1.04); }
+  .yt-overlay {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,.4);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .2s;
+  }
+  .course-thumb:hover .yt-overlay { opacity: 1; }
+  .yt-play {
+    width: 56px; height: 56px; background: #ff0000;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  .yt-play svg { width: 24px; height: 24px; fill: white; margin-left: 4px; }
+  .course-level {
+    position: absolute; top: .8rem; left: .8rem;
+    background: var(--ink); color: var(--white);
+    font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    padding: .3rem .7rem; border-radius: 2px;
+  }
+  .course-level.inter { background: var(--gold); color: var(--ink); }
+  .course-level.avance { background: var(--rust); }
+  .course-body { padding: 1.5rem; }
+  .course-cat { font-size: .72rem; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .5rem; }
+  .course-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: .8rem; line-height: 1.3; }
+  .course-desc { font-size: .85rem; color: var(--gray); line-height: 1.6; margin-bottom: 1rem; }
+  .course-meta { display: flex; gap: 1rem; font-size: .78rem; color: var(--gray); margin-bottom: 1.2rem; }
+  .course-meta span::before { margin-right: .3rem; }
+  .course-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .price { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
+  .price-old { font-size: .8rem; color: var(--gray); text-decoration: line-through; margin-left: .5rem; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .btn-enroll {
+    background: var(--ink); color: var(--white);
+    padding: .55rem 1.2rem; border-radius: 2px;
+    font-size: .82rem; font-weight: 600; text-decoration: none;
+    transition: background .2s;
+  }
+  .btn-enroll:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── PROGRAMME / SYLLABUS ── */
+  .programme { background: var(--ink); color: var(--white); }
+  .programme .section-title { color: var(--white); }
+  .programme .section-sub { color: #999; }
+  .programme .section-label { color: var(--gold); }
+  .prog-tabs { display: flex; gap: 0; margin: 2.5rem 0 0; border-bottom: 1px solid #333; }
+  .prog-tab {
+    padding: .8rem 1.8rem; font-size: .88rem; font-weight: 600;
+    cursor: pointer; color: #888; border-bottom: 2px solid transparent;
+    transition: all .2s; margin-bottom: -1px;
+  }
+  .prog-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .prog-content { display: none; padding-top: 2.5rem; }
+  .prog-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .module {
+    border: 1px solid #2a2a2a; border-radius: 3px; overflow: hidden;
+    transition: border-color .2s;
+  }
+  .module:hover { border-color: #444; }
+  .module-header {
+    padding: 1.2rem 1.5rem;
+    background: #1a1a1a;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+  }
+  .module-num { font-size: .7rem; color: var(--gold); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .module-title { font-weight: 600; margin-top: .2rem; color: var(--white); }
+  .module-dur { font-size: .78rem; color: #666; }
+  .module-lessons { list-style: none; }
+  .module-lessons li {
+    padding: .9rem 1.5rem; font-size: .85rem; color: #aaa;
+    border-top: 1px solid #1e1e1e;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: background .2s;
+  }
+  .module-lessons li:hover { background: #111; color: var(--white); }
+  .module-lessons a { color: inherit; text-decoration: none; display: flex; align-items: center; gap: .5rem; flex: 1; }
+  .module-lessons a:hover { color: var(--gold); }
+  .lesson-dur { font-size: .75rem; color: #555; }
+  .yt-icon { color: #ff0000; font-size: .9rem; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--cream); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testi-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 2rem; border-radius: 3px;
+    position: relative;
+  }
+  .testi-card::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 1;
+    color: var(--gold-light);
+    position: absolute; top: .5rem; left: 1.5rem;
+  }
+  .testi-text { font-size: .9rem; line-height: 1.7; color: #444; margin-bottom: 1.5rem; padding-top: 1.5rem; }
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--gold-light); display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  }
+  .testi-name { font-weight: 600; font-size: .9rem; }
+  .testi-role { font-size: .78rem; color: var(--gray); }
+  .stars { color: var(--gold); font-size: .9rem; margin-bottom: .5rem; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--white); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .plan {
+    border: 1.5px solid var(--border); border-radius: 3px; overflow: hidden;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .plan:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+  .plan.featured { border-color: var(--gold); position: relative; }
+  .plan-badge {
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--ink);
+    font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: .3rem 1rem; border-radius: 0 0 4px 4px;
+  }
+  .plan-header { padding: 2rem; border-bottom: 1px solid var(--border); }
+  .plan-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: .4rem; }
+  .plan-desc { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+  .plan-price { padding: 1.5rem 2rem; border-bottom: 1px solid var(--border); }
+  .plan-amount { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--ink); }
+  .plan-period { font-size: .85rem; color: var(--gray); }
+  .plan-features { list-style: none; padding: 1.5rem 2rem; }
+  .plan-features li {
+    padding: .6rem 0; font-size: .88rem; display: flex; gap: .7rem; align-items: flex-start;
+    border-bottom: 1px solid #f0ece4;
+  }
+  .plan-features li:last-child { border-bottom: none; }
+  .check { color: var(--sage); font-weight: 700; }
+  .cross { color: #ccc; }
+  .plan-cta { padding: 0 2rem 2rem; }
+  .btn-plan {
+    display: block; text-align: center;
+    background: var(--cream); color: var(--ink);
+    padding: .9rem; border-radius: 2px; font-weight: 600;
+    text-decoration: none; transition: all .2s; font-size: .9rem;
+  }
+  .plan.featured .btn-plan { background: var(--ink); color: var(--white); }
+  .btn-plan:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: var(--ink); color: var(--white);
+    padding: 6rem 8%; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute; top: -50%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+    margin-bottom: 1rem;
+  }
+  .cta-banner h2 em { color: var(--gold); font-style: italic; }
+  .cta-banner p { color: #999; font-size: 1rem; max-width: 480px; margin: 0 auto 2.5rem; }
+  .cta-form { display: flex; gap: .8rem; max-width: 460px; margin: 0 auto; }
+  .cta-form input {
+    flex: 1; padding: .85rem 1.2rem; border: 1px solid #333;
+    background: #1a1a1a; color: var(--white); border-radius: 2px;
+    font-size: .9rem; font-family: 'DM Sans', sans-serif;
+    outline: none; transition: border-color .2s;
+  }
+  .cta-form input:focus { border-color: var(--gold); }
+  .cta-form input::placeholder { color: #555; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080808; color: #666;
+    padding: 4rem 8% 2rem;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; color: var(--white); margin-bottom: 1rem;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-desc { font-size: .85rem; line-height: 1.7; color: #555; max-width: 260px; }
+  .footer-col h4 { color: var(--white); font-size: .85rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: .7rem; }
+  .footer-col ul a { color: #555; text-decoration: none; font-size: .85rem; transition: color .2s; }
+  .footer-col ul a:hover { color: var(--gold); }
+  .footer-bottom { border-top: 1px solid #1a1a1a; padding-top: 2rem; display: flex; justify-content: space-between; font-size: .8rem; color: #444; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.85);
+    z-index: 1000; display: none; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--ink); width: 90%; max-width: 800px;
+    border-radius: 4px; overflow: hidden; position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    width: 36px; height: 36px; background: #222; border: none;
+    border-radius: 50%; color: #fff; font-size: 1.2rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    z-index: 10; transition: background .2s;
+  }
+  .modal-close:hover { background: var(--rust); }
+  .modal iframe { width: 100%; aspect-ratio: 16/9; display: block; border: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp .7s ease forwards;
+  }
+  .delay-1 { animation-delay: .1s; }
+  .delay-2 { animation-delay: .25s; }
+  .delay-3 { animation-delay: .4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .cats-grid { grid-template-columns: repeat(2, 1fr); }
+    .courses-grid { grid-template-columns: 1fr 1fr; }
+    .prog-content.active { grid-template-columns: 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav ul { display: none; }
+  }
+  @media (max-width: 600px) {
+    .courses-grid { grid-template-columns: 1fr; }
+    .cats-grid { grid-template-columns: 1fr; }
+    .section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Académie<span>Pro</span></div>
+  <ul>
+    <li><a href="#cours">Cours</a></li>
+    <li><a href="#programme">Programmes</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+  </ul>
+  <a href="#tarifs" class="nav-cta">Commencer →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge fade-up">🎓 +12 000 étudiants formés</div>
+    <h1 class="fade-up delay-1">
+      Maîtrisez le<br>
+      <em>Commerce</em> &amp;<br>
+      Marketing Digital
+    </h1>
+    <p class="fade-up delay-2">Des formations complètes, des experts reconnus, des vidéos YouTube accessibles — tout ce qu'il faut pour propulser votre carrière ou votre business.</p>
+    <div class="hero-buttons fade-up delay-3">
+      <a href="#cours" class="btn-primary">Voir les cours</a>
+      <a href="#programme" class="btn-secondary">Voir les programmes</a>
+    </div>
+    <div class="hero-stats fade-up delay-3">
+      <div>
+        <div class="stat-num">48+</div>
+        <div class="stat-label">Cours disponibles</div>
+      </div>
+      <div>
+        <div class="stat-num">12k</div>
+        <div class="stat-label">Étudiants actifs</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Note moyenne</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-grid-deco"></div>
+    <div class="hero-visual">
+      <div class="video-thumbnail" onclick="openModal('https://www.youtube.com/embed/dI9EhUlbDJY')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a1a,#2d2d2d);display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;color:#888;">
+            <div style="font-size:3rem;margin-bottom:.5rem">📈</div>
+            <div style="font-size:.85rem">Introduction au Marketing Digital</div>
+          </div>
+        </div>
+        <div class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+      <div class="video-caption">
+        <strong>Leçon gratuite — Aperçu du cours</strong>
+        Introduction au Marketing Digital · 18 min
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÉGORIES -->
+<section class="section categories" id="categories">
+  <div class="cats-header">
+    <div>
+      <div class="section-label">Domaines</div>
+      <h2 class="section-title">Explorez par catégorie</h2>
+    </div>
+  </div>
+  <div class="cats-grid">
+    <div class="cat-card">
+      <span class="cat-icon">📊</span>
+      <div class="cat-name">Marketing Digital</div>
+      <div class="cat-count">14 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">💼</span>
+      <div class="cat-name">Commerce & Vente</div>
+      <div class="cat-count">11 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎯</span>
+      <div class="cat-name">Stratégie Business</div>
+      <div class="cat-count">9 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📱</span>
+      <div class="cat-name">Réseaux Sociaux</div>
+      <div class="cat-count">8 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📧</span>
+      <div class="cat-name">Email Marketing</div>
+      <div class="cat-count">6 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🔍</span>
+      <div class="cat-name">SEO & Référencement</div>
+      <div class="cat-count">5 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🛒</span>
+      <div class="cat-name">E-Commerce</div>
+      <div class="cat-count">7 cours disponibles</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">📉</span>
+      <div class="cat-name">Finance & Gestion</div>
+      <div class="cat-count">5 cours disponibles</div>
+    </div>
+  </div>
+</section>
+
+<!-- COURS -->
+<section class="section" id="cours" style="background:var(--cream)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1rem">
+    <div>
+      <div class="section-label">Formations</div>
+      <h2 class="section-title">Nos cours phares</h2>
+    </div>
+    <a href="#" style="color:var(--gold);font-size:.9rem;font-weight:600;text-decoration:none">Tout voir →</a>
+  </div>
+  <p class="section-sub" style="margin-bottom:0">Chaque cours inclut des vidéos YouTube, des exercices pratiques et un certificat de réussite.</p>
+
+  <div class="courses-grid">
+
+    <!-- Cours 1 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/dI9EhUlbDJY')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1f3a,#2d3561);display:flex;align-items:center;justify-content:center;font-size:4rem">📈</div>
+        <span class="course-level">Débutant</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Marketing Digital</div>
+        <div class="course-title">Marketing Digital — Les Fondamentaux</div>
+        <div class="course-desc">Apprenez les bases du marketing digital : SEO, réseaux sociaux, publicité en ligne et stratégie de contenu.</div>
+        <div class="course-meta">
+          <span>🎬 42 vidéos</span>
+          <span>⏱ 18h de contenu</span>
+          <span>👤 3 240 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">49€</span><span class="price-old">99€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cours 2 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/qoSksQ4W41Q')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1f2d1a,#2a4022);display:flex;align-items:center;justify-content:center;font-size:4rem">🛒</div>
+        <span class="course-level inter">Intermédiaire</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">E-Commerce</div>
+        <div class="course-title">Créer &amp; Scaler sa Boutique en Ligne</div>
+        <div class="course-desc">De la création Shopify jusqu'à la publicité Facebook Ads pour générer vos premières ventes.</div>
+        <div class="course-meta">
+          <span>🎬 58 vidéos</span>
+          <span>⏱ 24h de contenu</span>
+          <span>👤 1 870 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">79€</span><span class="price-old">149€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cours 3 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/HNYFP2XKlEY')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2d1a1a,#4a2020);display:flex;align-items:center;justify-content:center;font-size:4rem">🔍</div>
+        <span class="course-level avance">Avancé</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">SEO & Référencement</div>
+        <div class="course-title">SEO Avancé — Dominer Google en 2025</div>
+        <div class="course-desc">Techniques avancées de référencement naturel : audit, netlinking, SEO technique et rédaction optimisée.</div>
+        <div class="course-meta">
+          <span>🎬 36 vidéos</span>
+          <span>⏱ 14h de contenu</span>
+          <span>👤 2 100 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">69€</span><span class="price-old">129€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cours 4 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/IVD7BtCJPlI')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a1a2d,#1e2040);display:flex;align-items:center;justify-content:center;font-size:4rem">📱</div>
+        <span class="course-level inter">Intermédiaire</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Réseaux Sociaux</div>
+        <div class="course-title">Instagram &amp; TikTok — Personal Branding</div>
+        <div class="course-desc">Construisez une audience fidèle, créez du contenu viral et monétisez votre présence sur les réseaux.</div>
+        <div class="course-meta">
+          <span>🎬 45 vidéos</span>
+          <span>⏱ 16h de contenu</span>
+          <span>👤 4 560 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">59€</span><span class="price-old">109€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cours 5 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/eOq0a3alHrk')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#1f2a1a,#263520);display:flex;align-items:center;justify-content:center;font-size:4rem">💼</div>
+        <span class="course-level">Débutant</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Commerce & Vente</div>
+        <div class="course-title">Techniques de Vente &amp; Négociation</div>
+        <div class="course-desc">Maîtrisez le cycle de vente, les objections clients et les techniques de closing pour booster vos résultats.</div>
+        <div class="course-meta">
+          <span>🎬 38 vidéos</span>
+          <span>⏱ 12h de contenu</span>
+          <span>👤 2 780 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">55€</span><span class="price-old">99€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cours 6 -->
+    <div class="course-card">
+      <div class="course-thumb" onclick="openModal('https://www.youtube.com/embed/QlNdkZvzWqg')">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#2a1f0d,#3d2d0e);display:flex;align-items:center;justify-content:center;font-size:4rem">📧</div>
+        <span class="course-level avance">Avancé</span>
+        <div class="yt-overlay"><div class="yt-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+      </div>
+      <div class="course-body">
+        <div class="course-cat">Email Marketing</div>
+        <div class="course-title">Email Marketing &amp; Automation</div>
+        <div class="course-desc">Créez des séquences d'emails à fort taux d'ouverture, automatisez vos campagnes et convertissez vos leads.</div>
+        <div class="course-meta">
+          <span>🎬 32 vidéos</span>
+          <span>⏱ 11h de contenu</span>
+          <span>👤 1 340 inscrits</span>
+        </div>
+        <div class="course-footer">
+          <div><span class="price">65€</span><span class="price-old">120€</span></div>
+          <a href="#tarifs" class="btn-enroll">S'inscrire</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROGRAMME COMPLET -->
+<section class="section programme" id="programme">
+  <div class="section-label">Contenu complet</div>
+  <h2 class="section-title">Programmes détaillés</h2>
+  <p class="section-sub">Chaque module contient des vidéos YouTube liées, des fiches de synthèse et des exercices pratiques.</p>
+
+  <div class="prog-tabs">
+    <div class="prog-tab active" onclick="switchTab(0)">Marketing Digital</div>
+    <div class="prog-tab" onclick="switchTab(1)">E-Commerce</div>
+    <div class="prog-tab" onclick="switchTab(2)">Vente & Commerce</div>
+    <div class="prog-tab" onclick="switchTab(3)">SEO</div>
+  </div>
+
+  <!-- Tab 0: Marketing Digital -->
+  <div class="prog-content active" id="tab-0">
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 01</div>
+            <div class="module-title">Introduction au Marketing Digital</div>
+          </div>
+          <div class="module-dur">3h 20min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=dI9EhUlbDJY" target="_blank"><span class="yt-icon">▶</span>Qu'est-ce que le marketing digital ?</a><span class="lesson-dur">22 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=UwGXi1pQHWc" target="_blank"><span class="yt-icon">▶</span>Les canaux digitaux expliqués</a><span class="lesson-dur">35 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=bixR-KIJKYM" target="_blank"><span class="yt-icon">▶</span>Créer son persona marketing</a><span class="lesson-dur">28 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=yLiLuRVSBkE" target="_blank"><span class="yt-icon">▶</span>Définir ses objectifs SMART</a><span class="lesson-dur">18 min</span></li>
+        </ul>
+      </div>
+      <br>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 02</div>
+            <div class="module-title">Stratégie de Contenu</div>
+          </div>
+          <div class="module-dur">4h 10min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=mTz0K-_MgMQ" target="_blank"><span class="yt-icon">▶</span>Content Marketing — les bases</a><span class="lesson-dur">40 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=XDIMoKcIRbE" target="_blank"><span class="yt-icon">▶</span>Créer un calendrier éditorial</a><span class="lesson-dur">32 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=rHXrcFxAOQQ" target="_blank"><span class="yt-icon">▶</span>Rédiger pour convertir</a><span class="lesson-dur">55 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=6g3OSFajhqE" target="_blank"><span class="yt-icon">▶</span>Recycler &amp; repurposer son contenu</a><span class="lesson-dur">25 min</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 03</div>
+            <div class="module-title">Publicité Digitale (Google &amp; Meta Ads)</div>
+          </div>
+          <div class="module-dur">5h 00min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=XAd4JaicXJo" target="_blank"><span class="yt-icon">▶</span>Comprendre Google Ads</a><span class="lesson-dur">42 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=GHbCZGTMYs8" target="_blank"><span class="yt-icon">▶</span>Créer sa première campagne Facebook</a><span class="lesson-dur">50 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=OQzx2vPyRg4" target="_blank"><span class="yt-icon">▶</span>Pixel Facebook &amp; Retargeting</a><span class="lesson-dur">38 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=4G9wCQCBjcE" target="_blank"><span class="yt-icon">▶</span>Analyser &amp; optimiser ses campagnes</a><span class="lesson-dur">45 min</span></li>
+        </ul>
+      </div>
+      <br>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 04</div>
+            <div class="module-title">Analytics &amp; Mesure de Performance</div>
+          </div>
+          <div class="module-dur">3h 45min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=gBeMELnxdIg" target="_blank"><span class="yt-icon">▶</span>Google Analytics 4 — prise en main</a><span class="lesson-dur">48 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=yV0a1JDT2c0" target="_blank"><span class="yt-icon">▶</span>KPIs essentiels du marketing</a><span class="lesson-dur">30 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=aR3mM7VbB8s" target="_blank"><span class="yt-icon">▶</span>Construire son tableau de bord</a><span class="lesson-dur">35 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 1: E-Commerce -->
+  <div class="prog-content" id="tab-1">
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 01</div>
+            <div class="module-title">Lancer sa boutique Shopify</div>
+          </div>
+          <div class="module-dur">4h 30min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=qoSksQ4W41Q" target="_blank"><span class="yt-icon">▶</span>Créer sa boutique de A à Z</a><span class="lesson-dur">55 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=aTq3iBJ2-Q0" target="_blank"><span class="yt-icon">▶</span>Choisir ses produits &amp; fournisseurs</a><span class="lesson-dur">40 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=XrJ_pYAlVuQ" target="_blank"><span class="yt-icon">▶</span>Configurer les paiements &amp; la livraison</a><span class="lesson-dur">30 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=LcbFr8QBi0g" target="_blank"><span class="yt-icon">▶</span>Optimiser les fiches produit</a><span class="lesson-dur">35 min</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 02</div>
+            <div class="module-title">Dropshipping &amp; Sourcing</div>
+          </div>
+          <div class="module-dur">3h 50min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=WvlQHp1MGZY" target="_blank"><span class="yt-icon">▶</span>Modèle dropshipping expliqué</a><span class="lesson-dur">28 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=EZDWaSNQqYM" target="_blank"><span class="yt-icon">▶</span>Trouver des produits gagnants</a><span class="lesson-dur">45 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=2RLs7XNRvb0" target="_blank"><span class="yt-icon">▶</span>Gérer les retours &amp; le SAV</a><span class="lesson-dur">22 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Vente & Commerce -->
+  <div class="prog-content" id="tab-2">
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 01</div>
+            <div class="module-title">Psychologie de la Vente</div>
+          </div>
+          <div class="module-dur">3h 00min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=eOq0a3alHrk" target="_blank"><span class="yt-icon">▶</span>Les biais cognitifs en vente</a><span class="lesson-dur">35 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=7xJcBa-kJ0s" target="_blank"><span class="yt-icon">▶</span>Instaurer la confiance rapidement</a><span class="lesson-dur">28 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=J-f9QSEX1KY" target="_blank"><span class="yt-icon">▶</span>Traiter les objections efficacement</a><span class="lesson-dur">40 min</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 02</div>
+            <div class="module-title">Négociation &amp; Closing</div>
+          </div>
+          <div class="module-dur">2h 45min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=Y3JnlXIaMIM" target="_blank"><span class="yt-icon">▶</span>Techniques de closing avancées</a><span class="lesson-dur">42 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=0VnpELPNt6E" target="_blank"><span class="yt-icon">▶</span>Négocier le prix sans brader</a><span class="lesson-dur">30 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=2jWN8RBLzB4" target="_blank"><span class="yt-icon">▶</span>Fidéliser ses clients</a><span class="lesson-dur">25 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 3: SEO -->
+  <div class="prog-content" id="tab-3">
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 01</div>
+            <div class="module-title">Audit &amp; Technique SEO</div>
+          </div>
+          <div class="module-dur">4h 20min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=HNYFP2XKlEY" target="_blank"><span class="yt-icon">▶</span>Comprendre les algorithmes Google</a><span class="lesson-dur">38 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=El3IZFGERbM" target="_blank"><span class="yt-icon">▶</span>Audit SEO complet avec Screaming Frog</a><span class="lesson-dur">55 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=DvwS7cV9GmQ" target="_blank"><span class="yt-icon">▶</span>Optimisation on-page</a><span class="lesson-dur">42 min</span></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="module">
+        <div class="module-header">
+          <div>
+            <div class="module-num">Module 02</div>
+            <div class="module-title">Netlinking &amp; Autorité de Domaine</div>
+          </div>
+          <div class="module-dur">3h 10min</div>
+        </div>
+        <ul class="module-lessons">
+          <li><a href="https://www.youtube.com/watch?v=X5YaaTjHvxU" target="_blank"><span class="yt-icon">▶</span>Stratégie de backlinks</a><span class="lesson-dur">35 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=LjinWqfGyVE" target="_blank"><span class="yt-icon">▶</span>Guest posting &amp; partenariats</a><span class="lesson-dur">28 min</span></li>
+          <li><a href="https://www.youtube.com/watch?v=jFe3PBOERDI" target="_blank"><span class="yt-icon">▶</span>Mesurer son autorité &amp; ses positions</a><span class="lesson-dur">30 min</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="section testimonials" id="temoignages">
+  <div class="section-label">Témoignages</div>
+  <h2 class="section-title">Ils ont transformé leur carrière</h2>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">La formation e-commerce est incroyable. J'ai lancé ma boutique en moins de 3 semaines et réalisé mes premières ventes dès le premier mois. Le contenu est clair, pratique et directement applicable.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div>
+          <div class="testi-name">Sophie Martin</div>
+          <div class="testi-role">Entrepreneurse, Paris</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Le cours SEO avancé m'a permis de faire passer mon site de la 3e page à la première position sur mes mots-clés cibles. ROI incroyable. Je recommande à tous les consultants digitaux.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">K</div>
+        <div>
+          <div class="testi-name">Karim Benali</div>
+          <div class="testi-role">Consultant SEO, Lyon</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">Les techniques de vente m'ont transformé. J'ai augmenté mon taux de closing de 30% en 2 mois. La partie sur les objections clients vaut à elle seule le prix de la formation.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">A</div>
+        <div>
+          <div class="testi-name">Amina Traoré</div>
+          <div class="testi-role">Commerciale B2B, Bordeaux</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TARIFS -->
+<section class="section pricing" id="tarifs">
+  <div style="text-align:center;margin-bottom:1rem">
+    <div class="section-label" style="justify-content:center;display:flex">Tarifs</div>
+    <h2 class="section-title" style="text-align:center">Choisissez votre formule</h2>
+    <p class="section-sub" style="margin:0 auto;text-align:center">Garantie satisfait ou remboursé 30 jours.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-name">Essentiel</div>
+        <div class="plan-desc">Pour découvrir le marketing digital et faire vos premiers pas.</div>
+      </div>
+      <div class="plan-price">
+        <span class="plan-amount">29€</span>
+        <span class="plan-period"> / mois</span>
+      </div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Accès à 5 cours au choix</li>
+        <li><span class="check">✓</span> Vidéos YouTube liées</li>
+        <li><span class="check">✓</span> Fiches PDF de synthèse</li>
+        <li><span class="cross">✗</span> Exercices pratiques</li>
+        <li><span class="cross">✗</span> Certificat de réussite</li>
+        <li><span class="cross">✗</span> Accès communauté</li>
+      </ul>
+      <div class="plan-cta"><a href="#" class="btn-plan">Commencer</a></div>
+    </div>
+
+    <div class="plan featured">
+      <div class="plan-badge">⭐ Populaire</div>
+      <div class="plan-header">
+        <div class="plan-name">Pro</div>
+        <div class="plan-desc">La formule complète pour une transformation rapide et durable.</div>
+      </div>
+      <div class="plan-price">
+        <span class="plan-amount">59€</span>
+        <span class="plan-period"> / mois</span>
+      </div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Accès illimité à tous les cours</li>
+        <li><span class="check">✓</span> Vidéos YouTube liées</li>
+        <li><span class="check">✓</span> Fiches PDF + ressources bonus</li>
+        <li><span class="check">✓</span> Exercices &amp; études de cas</li>
+        <li><span class="check">✓</span> Certificat de réussite</li>
+        <li><span class="check">✓</span> Accès communauté privée</li>
+      </ul>
+      <div class="plan-cta"><a href="#" class="btn-plan">Commencer</a></div>
+    </div>
+
+    <div class="plan">
+      <div class="plan-header">
+        <div class="plan-name">Expert</div>
+        <div class="plan-desc">Accompagnement personnalisé pour les professionnels ambitieux.</div>
+      </div>
+      <div class="plan-price">
+        <span class="plan-amount">129€</span>
+        <span class="plan-period"> / mois</span>
+      </div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Tout le plan Pro inclus</li>
+        <li><span class="check">✓</span> Sessions live mensuelles</li>
+        <li><span class="check">✓</span> Mentoring 1-to-1 (2h/mois)</li>
+        <li><span class="check">✓</span> Correction de vos projets</li>
+        <li><span class="check">✓</span> Réseau d'alumni professionnel</li>
+        <li><span class="check">✓</span> Support prioritaire 24h</li>
+      </ul>
+      <div class="plan-cta"><a href="#" class="btn-plan">Commencer</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <h2>Prêt à <em>passer à l'action</em> ?</h2>
+  <p>Rejoignez 12 000 professionnels qui ont déjà boosté leur carrière grâce à AcadémiePro.</p>
+  <div class="cta-form">
+    <input type="email" placeholder="Votre adresse email…">
+    <a href="#tarifs" class="btn-primary">Démarrer →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Académie<span>Pro</span></div>
+      <p class="footer-desc">La plateforme de référence pour maîtriser le commerce et le marketing digital en France.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Formations</h4>
+      <ul>
+        <li><a href="#cours">Marketing Digital</a></li>
+        <li><a href="#cours">E-Commerce</a></li>
+        <li><a href="#cours">SEO</a></li>
+        <li><a href="#cours">Réseaux Sociaux</a></li>
+        <li><a href="#cours">Vente &amp; Closing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Nos formateurs</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Conditions d'utilisation</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
+        <li><a href="#">Remboursements</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 AcadémiePro. Tous droits réservés.</span>
+    <span>Fait avec ❤ pour les apprenants francophones</span>
+  </div>
+</footer>
+
+<!-- MODAL YOUTUBE -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <iframe id="modal-iframe" src="" allowfullscreen allow="autoplay"></iframe>
+  </div>
+</div>
+
+<script>
+  // Modal
+  function openModal(url) {
+    document.getElementById('modal-iframe').src = url + '?autoplay=1';
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('modal-iframe').src = '';
+    document.body.style.overflow = '';
+  }
+  function closeModalOutside(e) {
+    if (e.target.id === 'modal') closeModal();
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Programme tabs
+  function switchTab(i) {
+    document.querySelectorAll('.prog-tab').forEach((t, idx) => t.classList.toggle('active', idx === i));
+    document.querySelectorAll('.prog-content').forEach((c, idx) => c.classList.toggle('active', idx === i));
+  }
+
+  // Fade-up on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }});
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.course-card, .cat-card, .testi-card, .plan, .module').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
